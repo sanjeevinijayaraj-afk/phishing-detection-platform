@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PHISHING | Check a link before you click it</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav><div class="w">
+<a class="brand" href="#home"><img class="logo-img" id="logo-img" src="assets/logo.png" alt="" width="32" height="32"><span class="logo" id="logo-ph" hidden>LOGO</span>PHISHING</a>
+<a class="l" href="#home">Home</a><a class="l" href="#scanner">Scanner</a><a class="l" href="#dashboard">Dashboard</a><a class="l" href="#history">Scan History</a><a class="l" href="#about">About</a><a class="l" id="nav-admin" href="#admin" hidden>Admin</a><a class="l" id="nav-acct" href="#account" hidden>Account</a>
+</div></nav>
+
+<main>
+<section class="v" id="v-home"><div class="w">
+<div class="hero"><div>
+<h1><span>Detect phishing.</span><span>Understand threats.</span><span>Browse safely.</span></h1>
+<p class="mute max">Paste a link. Four layers examine it as text, and the report tells you what was found and why. We never open the link.</p>
+<form class="scan" data-f="home"><input type="text" id="hu" placeholder="Paste a link, for example secure-login.example.xyz" aria-label="Link to check" autocomplete="off"><button class="btn">Scan now</button></form>
+<div class="err" id="he" role="alert"></div>
+</div><div id="radar-home" aria-hidden="true"></div></div>
+<div class="strip">
+<div><h3>URL features</h3><p>Length, subdomains, IP hosts, keywords, shorteners and look-alike brand names such as paypa1.com.</p></div>
+<div><h3>Threat intelligence</h3><p>Lookup in Google Safe Browsing. Not being listed does not make a site safe.</p></div>
+<div><h3>Random Forest</h3><p>A trained model gives a phishing probability from the same URL features.</p></div>
+<div><h3>SHAP explanation</h3><p>Shows which features moved the model's prediction, and in which direction.</p></div>
+</div>
+<h2 class="mt56">How a scan works</h2>
+<ol class="steps max"><li><div><b>Your link is checked and cleaned up.</b><br><span class="mute">Bad formats are rejected with a reason.</span></div></li><li><div><b>Each layer reports on its own.</b><br><span class="mute">A layer that cannot run says so. It is never counted as safe.</span></div></li><li><div><b>The evidence is combined into one level.</b><br><span class="mute">Low, moderate, high, critical, or inconclusive when evidence is missing.</span></div></li></ol>
+</div></section>
+
+<section class="v" id="v-scanner"><div class="w">
+<h2>Scanner</h2><p class="mute max">Enter a link to check. It is analysed as text and never opened.</p>
+<div class="tabs"><button class="tab on" id="tab-link" type="button">Single link</button><button class="tab" id="tab-msg" type="button">Whole message</button></div>
+<form class="scan" data-f="sc" id="f-link"><input type="text" id="su" placeholder="https://example.com/login" aria-label="Link to check" autocomplete="off"><button class="btn" id="sb">Scan now</button></form>
+<form class="scan" id="f-msg" hidden><textarea id="mt" rows="6" maxlength="5000" placeholder="Paste a suspicious SMS, e-mail or chat message. Every link in it is checked, and so is scam-style wording." aria-label="Message to check"></textarea><button class="btn" id="mb">Scan message</button></form>
+<p class="note" id="mnote" hidden>The message text is checked in memory and never saved. Only the links can appear in your history.</p>
+<div class="err" id="se" role="alert"></div>
+<div id="mode"></div>
+<div class="hero mt10"><div id="radar-sc" aria-hidden="true"></div>
+<div id="status" aria-live="polite" class="mute">Waiting for a link. Each ring of the radar is one detection layer: grey means that layer could not run.</div></div>
+<div id="mreport"></div>
+<div id="report"></div>
+</div></section>
+
+<section class="v" id="v-dashboard"><div class="w">
+<h2>Dashboard</h2><p class="mute max">Every number is counted from saved scans. Nothing here is sample data.</p>
+<div id="d-mode"></div>
+<div class="nums" id="d-nums"></div>
+<div class="cols mt30"><div><h3>Risk distribution</h3><div id="d-dist"></div></div><div><h3>Recent scans</h3><div id="d-recent"></div></div></div>
+<h3 class="mt30">Detection layer status</h3><div class="chips" id="d-layers"></div><div class="err" id="d-err"></div>
+</div></section>
+
+<section class="v" id="v-history"><div class="w">
+<h2>Scan history</h2><p class="mute max">Search, filter, reopen or delete earlier scans.</p>
+<div id="h-mode"></div>
+<form class="scan" id="h-form"><input type="text" id="h-q" placeholder="Search links" aria-label="Search links"><select id="h-r" aria-label="Filter by risk level"><option value="">All levels</option><option>LOW</option><option>MODERATE</option><option>HIGH</option><option>CRITICAL</option><option>INCONCLUSIVE</option></select></form>
+<div class="err" id="h-err" role="alert"></div><div id="h-list"></div>
+</div></section>
+
+<section class="v" id="v-account"><div class="w">
+<h2>Account</h2><p class="mute max">Log in to save your scans and see your own dashboard and history. Scans are private to your account.</p>
+<div id="acct"></div>
+</div></section>
+
+<section class="v" id="v-admin"><div class="w">
+<h2>Admin panel</h2><p class="mute max">See how each account is doing, switch accounts off, and review what other admins did. The exposure level shows how many risky links a person ran into in the last 30 days. It does not mean the person is doing anything wrong.</p>
+<div class="err" id="a-err" role="alert"></div>
+<div id="a-over"></div>
+<h3 class="mt30">Users</h3>
+<form class="scan" id="a-form"><input type="text" id="a-q" placeholder="Search users by email" aria-label="Search users by email"></form>
+<div id="a-users"></div>
+<div id="a-detail"></div>
+<h3 class="mt30">Audit log</h3>
+<p class="note">Opening a user's flagged links, switching an account on or off and deleting accounts are all recorded here. Tell your users in your privacy notice that scans are stored.</p>
+<div id="a-audit"></div>
+</div></section>
+
+<section class="v" id="v-about"><div class="w">
+<h2>About PHISHING</h2><p class="mute max">Intelligent Multi-Layer Phishing Detection Platform using Explainable AI, Threat Intelligence and web-based detection.</p>
+<dl>
+<dt>The problem</dt><dd>Phishing links change constantly, and many detectors give a verdict without a reason a person can check.</dd>
+<dt>What PHISHING does</dt><dd>It examines a link with four layers and explains the result, so you can decide with evidence instead of a bare label.</dd>
+<dt>Machine learning</dt><dd>A Random Forest trained on a labelled URL dataset. Data is split by website so the same domain never appears in training and testing. Accuracy figures are published only from the held-out test set.</dd>
+<dt>Explainable AI</dt><dd>SHAP shows which URL features pushed the model toward phishing or legitimate. It explains the model. It does not prove a site is malicious.</dd>
+<dt>Threat intelligence</dt><dd>Links are looked up in Google Safe Browsing. A listing is strong evidence. No listing is not proof of safety, and a failed lookup is reported as unavailable.</dd>
+<dt>How the level is decided</dt><dd>A threat-intelligence match is critical. Otherwise the model probability is compared with thresholds chosen on a validation set. If the evidence is incomplete the result is inconclusive, and a low result never guarantees safety.</dd>
+<dt>Look-alike brands and whole messages</dt><dd>The link check spots domains that imitate well-known brands (paypa1.com, paypal-secure-login.xyz). In the Scanner you can also paste a whole SMS or e-mail: every link in it is checked, and common scam wording (urgency, password or OTP requests, threats, prizes) raises the caution level. Wording can raise caution but can never clear a link.</dd>
+<dt>Technology</dt><dd>HTML, CSS and JavaScript on the front end. Python, Flask, scikit-learn, SHAP and SQLite on the back end. Planned hosting on Render or AWS.</dd>
+<dt>Next</dt><dd>A Chrome extension that checks the current tab using this same backend.</dd>
+</dl>
+</div></section>
+</main>
+<footer><div class="w">PHISHING. A low-risk result never guarantees that a site is safe.</div></footer>
+
+<script src="/script.js"></script>
+</body>
+</html>

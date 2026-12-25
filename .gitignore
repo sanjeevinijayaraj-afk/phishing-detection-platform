@@ -1,0 +1,62 @@
+﻿# Environment secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Database and runtime files
+backend/data/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+**/.venv/
+
+# Model files: deploy only the production model
+backend/models/*.pkl
+!backend/models/phishing_model.pkl
+backend/models/*.joblib
+backend/models/*_metrics.json
+
+# Frontend backups and temporary checks
+frontend/*backup*
+frontend/*_check*
+frontend/index_html_check.txt
+frontend/embedded_check.js
+frontend/embedded_style_check.css
+
+# Research experiments and backup scripts
+backend/experiments/
+backend/*experiment*.py
+backend/*backup*.py
+backend/*before*.py
+backend/train_model.py
+backend/check_domains.py
+backend/compare_models.py
+backend/create_legitimate_candidates.py
+backend/dataset_audit.py
+backend/prepare_legitimate_urls.py
+
+# Research datasets and external validation data
+external_validation/
+dataset/*backup*.csv
+dataset/*before*.csv
+
+# Frontend backup assets and older versions
+frontend/*backup*
+frontend/*_before_*
+frontend/assets/*backup*
+frontend/assets/*_new*
+
+# Training dataset is not required at runtime
+dataset/
+
+# Additional backup engine
+backend/detection/engine_backup.py
+
+# Development tests are not needed in production deployment
+backend/test/
+backend/test_*.py
